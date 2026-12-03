@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Hospitalar - Login</title>
+
+  <style>
+
+    :root {
+      --rosa-escuro: #880e4f;
+      --rosa-medio: #ad1457;
+      --rosa-claro: #c75b83;
+      --rosa-suave: #f3d4e0;
+      --fundo: #f8e7ed;
+      --texto: #492333;
+      --sombra: rgba(136, 14, 79, 0.20);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* FUNDO */
+
+    body {
+      background: linear-gradient(
+        135deg,
+        #f8e7ed 0%,
+        #edc5d5 50%,
+        #e5b1c6 100%
+      );
+
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--texto);
+    }
+
+    /* CONTAINER PRINCIPAL */
+
+    .container {
+      background: #ffffff;
+      padding: 35px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px var(--sombra);
+      width: 100%;
+      max-width: 400px;
+      border: 1px solid #dba3b9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* LOGO */
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--rosa-escuro);
+      margin-bottom: 15px;
+      background-color: var(--rosa-suave);
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(136, 14, 79, 0.15);
+    }
+
+    /* TÍTULO */
+
+    h2 {
+      color: var(--rosa-escuro);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      letter-spacing: 0.5px;
+    }
+
+    /* FORMULÁRIO */
+
+    .login-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* CAMPOS */
+
+    .input-group {
+      position: relative;
+      width: 100%;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #dba3b9;
+      border-radius: 12px;
+      outline: none;
+      font-size: 14px;
+      background-color: #fff9fb;
+      color: var(--texto);
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="password"]::placeholder {
+      color: #b58a9d;
+    }
+
+    /* FOCO DOS CAMPOS */
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--rosa-escuro);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(136, 14, 79, 0.12);
+    }
+
+    /* BOTÃO ENTRAR */
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+
+      background: linear-gradient(
+        135deg,
+        var(--rosa-medio) 0%,
+        var(--rosa-escuro) 100%
+      );
+
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+
+      box-shadow: 0 4px 15px rgba(136, 14, 79, 0.30);
+
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 5px;
+    }
+
+    button[type="submit"]:hover {
+      background: linear-gradient(
+        135deg,
+        #880e4f,
+        #600936
+      );
+
+      transform: translateY(-2px);
+
+      box-shadow: 0 6px 20px rgba(136, 14, 79, 0.40);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0);
+    }
+
+    /* CADASTRO */
+
+    .cadastro-box {
+      margin-top: 25px;
+      padding-top: 18px;
+      border-top: 1px dashed #dba3b9;
+      width: 100%;
+      font-size: 13px;
+      color: #946078;
+    }
+
+    .cadastro-box a {
+      color: var(--rosa-escuro);
+      font-weight: bold;
+      text-decoration: none;
+      margin-left: 5px;
+      transition: color 0.2s;
+    }
+
+    .cadastro-box a:hover {
+      text-decoration: underline;
+      color: #600936;
+    }
+
+    /* MOSTRAR / OCULTAR SENHA */
+
+    .toggle-senha {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--rosa-escuro);
+      padding: 5px;
+      width: auto;
+      margin: 0;
+      box-shadow: none;
+    }
+
+    .toggle-senha:hover {
+      background: none;
+      color: #600936;
+      transform: translateY(-50%);
+      box-shadow: none;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 480px) {
+
+      .container {
+        padding: 30px 22px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- LOGO DO HOSPITAL -->
+
+    <img
+      src="logo2.avif"
+      alt="Logo do Hospital"
+      class="logo"
+    >
+
+    <!-- TÍTULO -->
+
+    <h2>🏥 Sistema Hospitalar</h2>
+
+    <!-- FORMULÁRIO DE LOGIN -->
+
+    <form
+      class="login-form"
+      onsubmit="login(); return false;"
+    >
+
+      <!-- USUÁRIO -->
+
+      <div class="input-group">
+
+        <input
+          id="usuario"
+          type="text"
+          placeholder="Usuário"
+          autocomplete="username"
+          required
+        >
+
+      </div>
+
+      <!-- SENHA -->
+
+      <div class="input-group">
+
+        <input
+          id="senha"
+          type="password"
+          placeholder="Senha"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="button"
+          class="toggle-senha"
+          onclick="toggleSenhaVisivel()"
+          title="Mostrar/Ocultar Senha"
+          aria-label="Mostrar ou ocultar senha"
+        >
+          👁️
+        </button>
+
+      </div>
+
+      <!-- BOTÃO ENTRAR -->
+
+      <button type="submit">
+        Entrar
+      </button>
+
+    </form>
+
+    <!-- CADASTRO -->
+
+    <div class="cadastro-box">
+
+      <span>Não tem uma conta?</span>
+
+      <a href="cadastro.html">
+        Cadastrar-se
+      </a>
+
+    </div>
+
+  </main>
+
+  <script>
+
+    /* =================================
+       FUNÇÃO DE LOGIN
+    ================================= */
+
+    function login() {
+
+      const usuarioInput =
+        document.getElementById("usuario").value;
+
+      const senhaInput =
+        document.getElementById("senha").value;
+
+      fetch("/login", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          usuario: usuarioInput,
+          senha: senhaInput
+        })
+
+      })
+
+      .then(r => {
+
+        if (!r.ok) {
+          throw new Error("Usuário ou senha inválidos.");
+        }
+
+        return r.json();
+
+      })
+
+      .then(data => {
+
+        if (data.tipo === "triagem") {
+
+          location.href = "triagem.html";
+
+        } else if (data.tipo === "medico") {
+
+          location.href = "medico.html";
+
+        } else if (data.tipo === "atendimento") {
+
+          location.href = "atendimento.html";
+
+        } else if (data.tipo === "medicacoes") {
+
+          location.href = "medicacoes.html";
+
+        } else if (data.tipo === "admin") {
+
+          location.href = "admin.html";
+
+        } else {
+
+          alert("Tipo de usuário não reconhecido!");
+
+        }
+
+      })
+
+      .catch(err => {
+
+        console.error("Erro na requisição:", err);
+
+        alert("Não foi possível realizar o login. Verifique seu usuário e senha ou tente novamente.");
+
+      });
+
+    }
+
+
+    /* =================================
+       MOSTRAR / OCULTAR SENHA
+    ================================= */
+
+    function toggleSenhaVisivel() {
+
+      const campoSenha =
+        document.getElementById("senha");
+
+      if (campoSenha.type === "password") {
+
+        campoSenha.type = "text";
+
+      } else {
+
+        campoSenha.type = "password";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>

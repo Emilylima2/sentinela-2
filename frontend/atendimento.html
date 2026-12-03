@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recepção & Atendimento</title>
+
+  <style>
+    :root {
+      --rosa-escuro: #880e4f;
+      --rosa-medio: #ad1457;
+      --rosa-claro: #c75b83;
+      --rosa-suave: #f3d4e0;
+      --fundo: #f8e7ed;
+      --texto: #492333;
+      --sombra: rgba(136, 14, 79, 0.20);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8e7ed 0%, #edc5d5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--texto);
+    }
+
+    /* CONTAINER */
+
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px var(--sombra);
+      width: 100%;
+      max-width: 480px;
+      border: 1px solid #dba3b9;
+    }
+
+    /* CABEÇALHO */
+
+    .header-title {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #edd0dc;
+    }
+
+    h2 {
+      color: var(--rosa-escuro);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .sub-title {
+      font-size: 13px;
+      color: #946078;
+      margin-top: 6px;
+    }
+
+    /* CAMPOS */
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rosa-escuro);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #dba3b9;
+      border-radius: 12px;
+      outline: none;
+      font-size: 14px;
+      background-color: #fff9fb;
+      color: var(--texto);
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--rosa-escuro);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(136, 14, 79, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #b58a9d;
+    }
+
+    /* ANEXAR FOTO */
+
+    .file-upload {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px;
+      border: 2px dashed var(--rosa-claro);
+      border-radius: 12px;
+      background: #f8e7ed;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .file-upload:hover {
+      background: #edc5d5;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .file-label {
+      font-size: 13px;
+      color: var(--rosa-escuro);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #preview-img {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-top: 12px;
+      border: 3px solid var(--rosa-escuro);
+      display: none;
+    }
+
+    /* BOTÃO CADASTRAR */
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(
+        135deg,
+        var(--rosa-medio) 0%,
+        var(--rosa-escuro) 100%
+      );
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(136, 14, 79, 0.30);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: linear-gradient(
+        135deg,
+        #880e4f,
+        #600936
+      );
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(136, 14, 79, 0.40);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    /* FILA DE ATENDIMENTO */
+
+    .fila-box {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px dashed #dba3b9;
+    }
+
+    .fila-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .fila-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--rosa-escuro);
+    }
+
+    .badge {
+      background: var(--rosa-escuro);
+      color: #ffffff;
+      padding: 5px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .fila-lista {
+      list-style: none;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+
+    .fila-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fff7fa;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      border: 1px solid #e6bfd0;
+    }
+
+    .fila-item strong {
+      color: #6d103f;
+    }
+
+    .fila-item .tipo-tag {
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--rosa-escuro);
+      color: white;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* BARRA DE ROLAGEM */
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f8e7ed;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #bd7895;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--rosa-escuro);
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 500px) {
+      body {
+        padding: 12px;
+      }
+
+      .container {
+        padding: 22px 18px;
+      }
+
+      h2 {
+        font-size: 23px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- CABEÇALHO -->
+
+  <div class="header-title">
+    <h2>Recepção e Triagem</h2>
+    <p class="sub-title">
+      Preencha os dados para dar entrada ao paciente
+    </p>
+  </div>
+
+  <!-- NOME -->
+
+  <div class="form-group">
+    <label for="nome">Nome Completo</label>
+
+    <input
+      type="text"
+      id="nome"
+      placeholder="Ex: Maria da Silva"
+    >
+  </div>
+
+  <!-- CPF -->
+
+  <div class="form-group">
+    <label for="cpf">CPF</label>
+
+    <input
+      type="text"
+      id="cpf"
+      placeholder="000.000.000-00"
+      maxlength="14"
+      oninput="mascaraCPF(this)"
+    >
+  </div>
+
+  <!-- TIPO DE ATENDIMENTO -->
+
+  <div class="form-group">
+    <label for="tipo">Tipo de Atendimento</label>
+
+    <select id="tipo">
+      <option value="Convenio">Convênio</option>
+      <option value="Particular">Particular</option>
+    </select>
+  </div>
+
+  <!-- OBSERVAÇÕES -->
+
+  <div class="form-group">
+    <label for="observacao">
+      Observações / Sintomas Rápidos
+    </label>
+
+    <textarea
+      id="observacao"
+      rows="2"
+      placeholder="Queixa principal do paciente..."
+    ></textarea>
+  </div>
+
+  <!-- FOTO -->
+
+  <div class="form-group">
+    <label>Documento / Foto do Paciente</label>
+
+    <label class="file-upload">
+
+      <span class="file-label">
+        📷 Clique aqui para anexar a foto
+      </span>
+
+      <input
+        type="file"
+        id="foto"
+        accept="image/*"
+        onchange="previewFoto(event)"
+      >
+
+      <img
+        id="preview-img"
+        alt="Foto Paciente"
+      >
+
+    </label>
+  </div>
+
+  <!-- BOTÃO -->
+
+  <button onclick="cadastrar()">
+    Cadastrar Atendimento
+  </button>
+
+  <!-- FILA DE RECEPÇÃO -->
+
+  <div class="fila-box">
+
+    <div class="fila-header">
+
+      <span class="fila-title">
+        Aguardando Triagem
+      </span>
+
+      <span class="badge" id="qtd-fila">
+        0 na fila
+      </span>
+
+    </div>
+
+    <ul class="fila-lista" id="lista-pacientes">
+      <!-- Pacientes cadastrados aparecerão aqui -->
+    </ul>
+
+  </div>
+
+</div>
+
+<script>
+
+// CADASTRAR ATENDIMENTO
+
+function cadastrar() {
+
+  const nomePaciente = document.getElementById("nome").value.trim();
+  const cpfPaciente = document.getElementById("cpf").value;
+  const tipoPaciente = document.getElementById("tipo").value;
+  const observacao = document.getElementById("observacao").value;
+
+  if (!nomePaciente) {
+    alert("Por favor, informe o nome do paciente.");
+    document.getElementById("nome").focus();
+    return;
+  }
+
+  fetch("http://localhost:3000/atendimento", {
+
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify({
+      nome: nomePaciente,
+      cpf: cpfPaciente,
+      tipo: tipoPaciente
+    })
+
+  }).catch(err =>
+    console.log("Servidor não conectado, atualizando fila local.")
+  );
+
+  // Adiciona visualmente na fila
+
+  adicionarFilaLocal(nomePaciente, tipoPaciente);
+
+  alert("Paciente enviado para triagem");
+
+  // Limpa os campos
+
+  document.getElementById("nome").value = "";
+  document.getElementById("cpf").value = "";
+  document.getElementById("observacao").value = "";
+  document.getElementById("foto").value = "";
+
+  document.getElementById("preview-img").style.display = "none";
+  document.getElementById("preview-img").src = "";
+
+}
+
+// MÁSCARA DE CPF
+
+function mascaraCPF(i) {
+
+  let v = i.value.replace(/\D/g, "");
+
+  v = v.replace(/(\d{3})(\d)/, "$1.$2");
+  v = v.replace(/(\d{3})(\d)/, "$1.$2");
+  v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+  i.value = v;
+
+}
+
+// VISUALIZAÇÃO DA FOTO
+
+function previewFoto(event) {
+
+  const file = event.target.files[0];
+
+  if (file) {
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+      const img = document.getElementById("preview-img");
+
+      img.src = e.target.result;
+      img.style.display = "block";
+
+    };
+
+    reader.readAsDataURL(file);
+
+  }
+
+}
+
+// FILA DE RECEPÇÃO
+
+let contFila = 0;
+
+function adicionarFilaLocal(nomePaciente, tipoPaciente) {
+
+  if (!nomePaciente) return;
+
+  contFila++;
+
+  document.getElementById("qtd-fila").innerText =
+    contFila + (contFila === 1 ? " na fila" : " na fila");
+
+  const lista = document.getElementById("lista-pacientes");
+
+  const hora = new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+  const li = document.createElement("li");
+
+  li.className = "fila-item";
+
+  const nome = document.createElement("strong");
+  nome.textContent = nomePaciente;
+
+  const horario = document.createElement("small");
+  horario.style.color = "#946078";
+  horario.textContent = " (" + hora + ")";
+
+  const info = document.createElement("span");
+  info.append(nome, horario);
+
+  const tipo = document.createElement("span");
+  tipo.className = "tipo-tag";
+  tipo.textContent = tipoPaciente;
+
+  li.append(info, tipo);
+
+  lista.prepend(li);
+
+}
+
+</script>
+
+</body>
+</html>

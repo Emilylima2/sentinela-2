@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Alta Hospitalar</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+
+ 
+/* =========================================
+   TELA DE ALTA HOSPITALAR - TEMA ROSA ESCURO
+========================================= */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8e1e9;
+    margin: 0;
+    color: #4a2635;
+}
+
+/* CONTAINER PRINCIPAL */
+.alta-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(120, 20, 65, 0.18);
+}
+
+/* CABEÇALHO */
+.cabecalho {
+    border-bottom: 2px solid #d99aaf !important;
+}
+
+.cabecalho h2 {
+    color: #880e4f;
+    font-size: 26px;
+}
+
+/* PACIENTE SELECIONADO */
+.paciente-selecionado {
+    background: #f4d3df !important;
+    border: 1px solid #d48ba5 !important;
+    color: #880e4f;
+    border-radius: 10px;
+}
+
+/* SEÇÕES */
+.secao {
+    background: #fff7fa !important;
+    border: 1px solid #dba4b7 !important;
+    border-radius: 12px;
+    margin-top: 22px;
+    padding: 20px;
+    transition: 0.2s;
+}
+
+.secao:hover {
+    border-color: #ad426b !important;
+    box-shadow: 0 3px 12px rgba(136, 14, 79, 0.10);
+}
+
+/* TÍTULOS */
+.secao h3 {
+    color: #880e4f;
+    border-bottom: 1px solid #d99aaf !important;
+}
+
+/* LABELS */
+.campo label,
+.secao label {
+    color: #713449;
+}
+
+/* CAMPOS */
+.campo input,
+.campo select,
+.campo textarea {
+    border: 1px solid #c987a0 !important;
+    background: #ffffff;
+    color: #4a2635;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+/* FOCO DOS CAMPOS */
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: #ad1457 !important;
+    box-shadow: 0 0 0 3px rgba(173, 20, 87, 0.13);
+}
+
+/* PLACEHOLDER */
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #b78397;
+}
+
+/* SELECT */
+.campo select {
+    cursor: pointer;
+}
+
+/* CHECKBOXES */
+.status-alta {
+    background: #f9e5ec;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #dba4b7;
+}
+
+.status-alta input[type="checkbox"] {
+    accent-color: #ad1457;
+    cursor: pointer;
+}
+
+/* BOTÃO VOLTAR */
+.btn-voltar {
+    background: #880e4f !important;
+    border: none;
+    color: white;
+    padding: 10px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-voltar:hover {
+    background: #600936 !important;
+    transform: translateY(-1px);
+}
+
+/* BOTÃO LIMPAR */
+.btn-limpar {
+    background: #e8b5c8 !important;
+    color: #710d40 !important;
+    border: 1px solid #cf8ba5 !important;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-limpar:hover {
+    background: #d99aaf !important;
+}
+
+/* BOTÃO CONFIRMAR ALTA */
+.btn-salvar {
+    background: #ad1457 !important;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(173, 20, 87, 0.25);
+    transition: 0.2s;
+}
+
+.btn-salvar:hover {
+    background: #880e4f !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(136, 14, 79, 0.30);
+}
+
+/* BOTÃO PDF */
+.btn-pdf {
+    background: #7b1fa2 !important;
+    color: white !important;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(123, 31, 162, 0.20);
+    transition: 0.2s;
+}
+
+.btn-pdf:hover {
+    background: #6a1b9a !important;
+    transform: translateY(-1px);
+}
+
+/* CAMPOS OBRIGATÓRIOS */
+.obrigatorio {
+    color: #ad1457 !important;
+}
+
+/* LINHAS */
+.linha {
+    gap: 18px;
+}
+
+/* BOTÕES */
+.botoes {
+    border-top: 1px solid #d99aaf;
+    padding-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* BARRA DE ROLAGEM */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f4d3df;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #bd6687;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #880e4f;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 700px) {
+    .alta-container {
+        width: 94%;
+        padding: 18px;
+    }
+
+    .cabecalho h2 {
+        font-size: 22px;
+    }
+}
+
+/* IMPRESSÃO / PDF */
+@media print {
+    body {
+        background: white !important;
+        color: #000 !important;
+    }
+
+    .alta-container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 10px !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+
+    .botoes,
+    .btn-voltar {
+        display: none !important;
+    }
+
+    .secao {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+    }
+
+    .secao:hover {
+        box-shadow: none !important;
+    }
+
+    input,
+    select,
+    textarea {
+        color: #000 !important;
+        border: 1px solid #999 !important;
+        background: white !important;
+    }
+
+    .cabecalho {
+        border-bottom: 2px solid #333 !important;
+    }
+
+    .cabecalho h2,
+    .secao h3 {
+        color: #000 !important;
+    }
+
+    .paciente-selecionado {
+        background: #f5f5f5 !important;
+        border: 1px solid #999 !important;
+        color: #000 !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+}
+
+  </style>
+
+</head>
+
+
+<body>
+
+<div class="alta-container">
+
+  <!-- CABEÇALHO -->
+
+  <div class="cabecalho">
+
+    <h2>🏥 Alta Hospitalar</h2>
+
+    <button
+      type="button"
+      class="btn-voltar"
+      onclick="window.location.href='medico.html'"
+    >
+      ← Voltar
+    </button>
+
+  </div>
+
+
+  <!-- PACIENTE SELECIONADO -->
+
+  <div class="paciente-selecionado">
+
+    👤 Paciente:
+    <span id="nomePaciente">
+      Não selecionado
+    </span>
+
+  </div>
+
+
+  <form id="formAlta">
+
+
+    <!-- =========================
+         IDENTIFICAÇÃO
+    ========================== -->
+
+    <div class="secao">
+
+      <h3>👤 Identificação do Paciente</h3>
+
+      <div class="linha">
+
+        <div class="campo">
+
+          <label>
+            Nome completo <span class="obrigatorio">*</span>
+          </label>
+
+          <input
+            type="text"
+            id="nome"
+            required
+          >
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>Data de nascimento</label>
+
+          <input
+            type="date"
+            id="nascimento"
+          >
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>CPF</label>
+
+          <input
+            type="text"
+            id="cpf"
+            placeholder="000.000.000-00"
+          >
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>Telefone</label>
+
+          <input
+            type="tel"
+            id="telefone"
+            placeholder="(00) 00000-0000"
+          >
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         INTERNAÇÃO
+    ========================== -->
+
+    <div class="secao">
+
+      <h3>🏥 Informações da Internação</h3>
+
+      <div class="linha">
+
+        <div class="campo">
+
+          <label>
+            Data de entrada
+            <span class="obrigatorio">*</span>
+          </label>
+
+          <input
+            type="date"
+            id="dataEntrada"
+            required
+          >
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>
+            Data da alta
+            <span class="obrigatorio">*</span>
+          </label>
+
+          <input
+            type="date"
+            id="dataAlta"
+            required
+          >
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>Setor / Unidade</label>
+
+          <input
+            type="text"
+            id="setor"
+            placeholder="Ex.: Pediatria"
+          >
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>Quarto / Leito</label>
+
+          <input
+            type="text"
+            id="leito"
+            placeholder="Ex.: Quarto 05 - Leito 02"
+          >
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         DIAGNÓSTICO
+    ========================== -->
+
+    <div class="secao">
+
+      <h3>🩺 Informações Médicas</h3>
+
+      <div class="linha">
+
+        <div class="campo campo-completo">
+
+          <label>
+            Diagnóstico de entrada
+          </label>
+
+          <textarea
+            id="diagnosticoEntrada"
+            placeholder="Informe o diagnóstico apresentado na entrada..."
+          ></textarea>
+
+        </div>
+
+
+        <div class="campo campo-completo">
+
+          <label>
+            Diagnóstico final
+            <span class="obrigatorio">*</span>
+          </label>
+
+          <textarea
+            id="diagnosticoFinal"
+            placeholder="Informe o diagnóstico final..."
+            required
+          ></textarea>
+
+        </div>
+
+
+        <div class="campo campo-completo">
+
+          <label>
+            Tratamento realizado
+          </label>
+
+          <textarea
+            id="tratamento"
+            placeholder="Descreva os principais tratamentos realizados durante o atendimento..."
+          ></textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         CONDIÇÃO DO PACIENTE
+    ========================== -->
+
+    <div class="secao">
+
+      <h3>❤️ Condição no Momento da Alta</h3>
+
+      <div class="linha">
+
+        <div class="campo">
+
+          <label>
+            Estado do paciente
+            <span class="obrigatorio">*</span>
+          </label>
+
+          <select id="estado" required>
+
+            <option value="">
+              Selecione
+            </option>
+
+            <option value="Estável">
+              Estável
+            </option>
+
+            <option value="Melhorado">
+              Melhorado
+            </option>
+
+            <option value="Recuperado">
+              Recuperado
+            </option>
+
+            <option value="Necessita acompanhamento">
+              Necessita acompanhamento
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>Tipo de alta</label>
+
+          <select id="tipoAlta">
+
+            <option value="">
+              Selecione
+            </option>
+
+            <option value="Alta médica">
+              Alta médica
+            </option>
+
+            <option value="Alta a pedido">
+              Alta a pedido
+            </option>
+
+            <option value="Transferência">
+              Transferência
+            </option>
+
+            <option value="Encaminhamento">
+              Encaminhamento
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <label>
+        Condições na alta:
+      </label>
+
+      <div class="status-alta">
+
+        <label>
+          <input
+            type="checkbox"
+            id="semFebre"
+          >
+          Sem febre
+        </label>
+
+        <label>
+          <input
+            type="checkbox"
+            id="alimentacao"
+          >
+          Alimentação adequada
+        </label>
+
+        <label>
+          <input
+            type="checkbox"
+            id="medicamenteEstavel"
+          >
+          Clinicamente estável
+        </label>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         MEDICAMENTOS
+    ========================== -->
+
+    <div class="secao">
+
+      <h3>💊 Medicamentos e Prescrição</h3>
+
+      <div class="linha">
+
+        <div class="campo campo-completo">
+
+          <label>
+            Medicamentos para casa
+          </label>
+
+          <textarea
+            id="medicamentos"
+            placeholder="Informe medicamento, dose, frequência e duração do tratamento..."
+          ></textarea>
+
+        </div>
+
+
+        <div class="campo campo-completo">
+
+          <label>
+            Cuidados com medicamentos
+          </label>
+
+          <textarea
+            id="cuidadosMedicamentos"
+            placeholder="Ex.: tomar após as refeições, não interromper o tratamento..."
+          ></textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         ORIENTAÇÕES
+    ========================== -->
+
+    <div class="secao">
+
+      <h3>📋 Orientações ao Paciente</h3>
+
+      <div class="linha">
+
+        <div class="campo campo-completo">
+
+          <label>
+            Orientações para casa
+          </label>
+
+          <textarea
+            id="orientacoes"
+            placeholder="Digite os cuidados que o paciente deverá ter após a alta..."
+          ></textarea>
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>
+            Retorno médico
+          </label>
+
+          <input
+            type="date"
+            id="retorno"
+          >
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>
+            Especialidade / profissional
+          </label>
+
+          <input
+            type="text"
+            id="especialidade"
+            placeholder="Ex.: Pediatra"
+          >
+
+        </div>
+
+
+        <div class="campo campo-completo">
+
+          <label>
+            Sinais de alerta
+          </label>
+
+          <textarea
+            id="sinaisAlerta"
+            placeholder="Informe quando o paciente deverá procurar atendimento novamente..."
+          ></textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         RESPONSÁVEL
+    ========================== -->
+
+    <div class="secao">
+
+      <h3>👨‍⚕️ Responsável pela Alta</h3>
+
+      <div class="linha">
+
+        <div class="campo">
+
+          <label>
+            Médico responsável
+            <span class="obrigatorio">*</span>
+          </label>
+
+          <input
+            type="text"
+            id="medico"
+            placeholder="Nome do médico"
+            required
+          >
+
+        </div>
+
+
+        <div class="campo">
+
+          <label>CRM</label>
+
+          <input
+            type="text"
+            id="crm"
+            placeholder="Número do CRM"
+          >
+
+        </div>
+
+
+        <div class="campo campo-completo">
+
+          <label>
+            Observações finais
+          </label>
+
+          <textarea
+            id="observacoes"
+            placeholder="Outras informações importantes sobre a alta..."
+          ></textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         BOTÕES
+    ========================== -->
+
+    <div class="botoes">
+
+      <button
+        type="button"
+        class="btn-limpar"
+        onclick="limparFormulario()"
+      >
+        Limpar
+      </button>
+
+
+      <button
+        type="submit"
+        class="btn-salvar"
+      >
+        ✅ Confirmar Alta
+      </button>
+
+
+      <button
+        type="button"
+        class="btn-pdf"
+        onclick="imprimirAlta()"
+      >
+        📄 Baixar Alta em PDF
+      </button>
+
+    </div>
+
+
+  </form>
+
+</div>
+
+
+<script>
+
+  /* =====================================
+     PEGAR PACIENTE DA URL
+  ===================================== */
+
+  const parametros =
+    new URLSearchParams(window.location.search);
+
+
+  const paciente =
+    parametros.get("paciente");
+
+
+  if (paciente) {
+
+    const nomeDecodificado =
+      decodeURIComponent(paciente);
+
+
+    document.getElementById("nomePaciente")
+      .textContent = nomeDecodificado;
+
+
+    document.getElementById("nome")
+      .value = nomeDecodificado;
+
+  }
+
+
+  /* =====================================
+     DATA ATUAL
+  ===================================== */
+
+  const hoje =
+    new Date().toISOString().split("T")[0];
+
+
+  document.getElementById("dataAlta")
+    .value = hoje;
+
+
+  /* =====================================
+     ENVIAR FORMULÁRIO
+  ===================================== */
+
+  document.getElementById("formAlta")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+
+      const dadosAlta = {
+
+        paciente:
+          document.getElementById("nome").value,
+
+        nascimento:
+          document.getElementById("nascimento").value,
+
+        cpf:
+          document.getElementById("cpf").value,
+
+        telefone:
+          document.getElementById("telefone").value,
+
+        dataEntrada:
+          document.getElementById("dataEntrada").value,
+
+        dataAlta:
+          document.getElementById("dataAlta").value,
+
+        setor:
+          document.getElementById("setor").value,
+
+        leito:
+          document.getElementById("leito").value,
+
+        diagnosticoEntrada:
+          document.getElementById("diagnosticoEntrada").value,
+
+        diagnosticoFinal:
+          document.getElementById("diagnosticoFinal").value,
+
+        tratamento:
+          document.getElementById("tratamento").value,
+
+        estado:
+          document.getElementById("estado").value,
+
+        tipoAlta:
+          document.getElementById("tipoAlta").value,
+
+        semFebre:
+          document.getElementById("semFebre").checked,
+
+        alimentacao:
+          document.getElementById("alimentacao").checked,
+
+        clinicamenteEstavel:
+          document.getElementById("medicamenteEstavel").checked,
+
+        medicamentos:
+          document.getElementById("medicamentos").value,
+
+        cuidadosMedicamentos:
+          document.getElementById("cuidadosMedicamentos").value,
+
+        orientacoes:
+          document.getElementById("orientacoes").value,
+
+        retorno:
+          document.getElementById("retorno").value,
+
+        especialidade:
+          document.getElementById("especialidade").value,
+
+        sinaisAlerta:
+          document.getElementById("sinaisAlerta").value,
+
+        medico:
+          document.getElementById("medico").value,
+
+        crm:
+          document.getElementById("crm").value,
+
+        observacoes:
+          document.getElementById("observacoes").value
+
+      };
+
+
+      /*
+        Por enquanto os dados são mostrados
+        no console para testar o formulário.
+
+        Depois podemos conectar essa parte
+        ao seu backend usando fetch().
+      */
+
+      console.log("Dados da alta:", dadosAlta);
+
+
+      alert(
+        "✅ Alta hospitalar registrada com sucesso!"
+      );
+
+
+      /*
+        Depois de salvar, volta para o
+        painel médico.
+      */
+
+      window.location.href = "medico.html";
+
+    });
+
+
+  /* =====================================
+     LIMPAR FORMULÁRIO
+  ===================================== */
+
+  function limparFormulario() {
+
+    const confirmar =
+      confirm(
+        "Tem certeza que deseja limpar o formulário?"
+      );
+
+
+    if (confirmar) {
+
+      document.getElementById("formAlta").reset();
+
+
+      /*
+        Mantém o nome do paciente
+        após limpar.
+      */
+
+      if (paciente) {
+
+        document.getElementById("nome").value =
+          decodeURIComponent(paciente);
+
+      }
+
+      /*
+        Mantém a data da alta preenchida
+        com a data atual.
+      */
+
+      document.getElementById("dataAlta").value = hoje;
+
+    }
+
+  }
+
+
+  /* =====================================
+     BAIXAR / IMPRIMIR ALTA EM PDF
+  ===================================== */
+
+  function imprimirAlta() {
+
+    /*
+      Verifica se os campos obrigatórios
+      estão preenchidos antes de imprimir.
+    */
+
+    const formulario =
+      document.getElementById("formAlta");
+
+
+    if (!formulario.checkValidity()) {
+
+      formulario.reportValidity();
+
+      return;
+
+    }
+
+
+    /*
+      Abre a janela de impressão do navegador.
+
+      O usuário poderá escolher:
+      "Salvar como PDF"
+    */
+
+    window.print();
+
+  }
+
+</script>
+
+</body>
+
+</html>

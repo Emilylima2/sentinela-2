@@ -1,0 +1,92 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #880e4f;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  margin: 40px auto;
+  background: #fce4ec;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  display: block;
+  width: 100px;
+  max-width: 100px;
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+  margin: 0 auto 15px auto;
+}
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #c2185b;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: none;
+}
+
+button {
+  background: #ad1457;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #880e4f;
+}
+
+.card {
+  border: 1px solid #c2185b;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 10px;
+  background: #f8bbd0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.verde {
+  background: #880e4f;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.amarelo {
+  background: #c2185b;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.vermelho {
+  background: #4a0030;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
